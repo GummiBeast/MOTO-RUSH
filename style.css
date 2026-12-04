@@ -1,0 +1,337 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #79c9ed;
+    font-family: Arial, sans-serif;
+}
+
+#game {
+    width: 100vw;
+    height: 100vh;
+}
+
+#game canvas {
+    display: block;
+}
+
+/* SPIEL-ANZEIGEN */
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 25px;
+    display: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    z-index: 5;
+    color: white;
+    text-shadow: 2px 3px 5px #222;
+}
+
+#hud h1 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #ffcc32;
+    white-space: nowrap;
+}
+
+#highscore {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#score {
+    font-size: 22px;
+    font-weight: bold;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    backdrop-filter: none;
+}
+
+#stats-box {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 14px 18px;
+    border-radius: 14px;
+    z-index: 10;
+}
+
+#stats-box #score {
+    position: static;
+    background: transparent;
+    padding: 0;
+    min-width: auto;
+    min-height: auto;
+}
+
+#coin-display {
+    color: #ffcc22;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#controls {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px black;
+    z-index: 5;
+}
+
+/* HAUPTMENÜ */
+
+#main-menu {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        rgba(10, 15, 30, 0.96),
+        rgba(25, 45, 70, 0.94)
+    );
+}
+
+#main-menu h1 {
+    position: static;
+    transform: none;
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #ffcc32;
+    text-shadow: 0 5px 20px rgba(255, 170, 0, 0.5);
+    margin-bottom: 25px;
+}
+
+#menu-coins,
+#shop-coins {
+    color: #ffcc22;
+    font-size: 22px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 12px 22px;
+    border-radius: 12px;
+}
+
+#start-button {
+    margin-top: 55px;
+    width: 260px;
+    padding: 20px;
+    border: none;
+    border-radius: 14px;
+    background: #e83232;
+    color: white;
+    font-size: 30px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #9c1717;
+    transition: 0.15s;
+}
+
+#start-button:hover {
+    background: #ff4949;
+    transform: scale(1.05);
+}
+
+#shop-button {
+    position: absolute;
+    right: 35px;
+    bottom: 35px;
+    padding: 17px 35px;
+    border: 2px solid #ffcc32;
+    border-radius: 12px;
+    background: #222b3b;
+    color: #ffcc32;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#shop-button:hover {
+    background: #ffcc32;
+    color: #172033;
+}
+
+/* SHOP */
+
+#shop-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 21;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 15px;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #101827, #263c59);
+    color: white;
+}
+
+#shop-screen h2 {
+    color: #ffcc32;
+    font-size: 32px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.shop-item {
+    width: min(90%, 420px);
+    padding: 14px 20px;
+    border: 1px solid rgba(255, 204, 50, 0.5);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.shop-item h3 {
+    margin-bottom: 7px;
+    font-size: 20px;
+}
+
+.shop-item p {
+    margin-bottom: 10px;
+    color: #ffcc32;
+    font-weight: bold;
+}
+
+.bike-button,
+#back-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e83232;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bike-button:hover,
+#back-button:hover {
+    filter: brightness(1.2);
+}
+
+#back-button {
+    margin-top: 8px;
+    background: #ffcc32;
+    color: #172033;
+    font-size: 17px;
+}
+.shop-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.shop-tab {
+    padding: 12px 24px;
+    background: #252525;
+    color: white;
+    border: 2px solid #555;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.shop-tab.active {
+    background: #ffcc22;
+    color: black;
+    border-color: #ffcc22;
+}
+
+.shop-page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.shop-page.active {
+    display: flex;
+}
+/* 🤠 HUT-SHOP BUTTONS */
+.hat-button {
+    padding: 10px 18px;
+    background: #e83232;
+    color: white;
+    border: 2px solid #e83232;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hat-button:hover {
+    background: #c91f1f;
+    border-color: #c91f1f;
+    transform: scale(1.05);
+}
+/* 🏍️ EINHEITLICHES SHOP-LAYOUT */
+.shop-page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.shop-page.active {
+    display: flex;
+}
+
+.shop-page .shop-item {
+    width: 195px;
+    min-height: 95px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+}
+/* 🌈 TRAIL-SHOP BUTTONS */
+.trail-button {
+    padding: 10px 18px;
+    background: #e83232;
+    color: white;
+    border: 2px solid #e83232;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.trail-button:hover {
+    background: #c91f1f;
+    border-color: #c91f1f;
+    transform: scale(1.05);
+}
