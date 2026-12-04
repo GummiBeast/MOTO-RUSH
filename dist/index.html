@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTO RUSH</title>
+  <script type="module" crossorigin src="/assets/index-EMFK8-kU.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B-D1ZF3X.css">
+</head>
+<body>
+
+    <!-- HAUPTMENÜ -->
+    <div id="main-menu">
+        <h1>MOTO RUSH</h1>
+        <div id="menu-coins">🪙 COINS: 0</div>
+
+        <button id="start-button">START</button>
+
+        <button id="shop-button">SHOP</button>
+    </div>
+
+    <!-- SHOP -->
+   <div id="shop-screen">
+    <h2>MOTO RUSH SHOP</h2>
+    <div id="shop-coins">🪙 COINS: 0</div>
+
+    <div class="shop-tabs">
+        <button class="shop-tab active" data-page="bikes">BIKES</button>
+        <button class="shop-tab" data-page="hats">HATS</button>
+        <button class="shop-tab" data-page="trails">TRAILS</button>
+    </div>
+
+    <!-- BIKES -->
+    <div class="shop-page active" id="bikes-page">
+        <div class="shop-item">
+            <h3>Rotes Motorrad</h3>
+            <p>KOSTENLOS</p>
+            <button class="bike-button" data-bike="red">AUSWÄHLEN</button>
+        </div>
+
+        <div class="shop-item">
+            <h3>Blaues Motorrad</h3>
+            <p>2.000 COINS</p>
+            <button class="bike-button" data-bike="blue">KAUFEN</button>
+        </div>
+
+        <div class="shop-item">
+            <h3>Lila Motorrad</h3>
+            <p>5.000 COINS</p>
+            <button class="bike-button" data-bike="purple">KAUFEN</button>
+        </div>
+
+        <div class="shop-item">
+            <h3>Goldenes Motorrad</h3>
+            <p>15.000 COINS</p>
+            <button class="bike-button" data-bike="gold">KAUFEN</button>
+        </div>
+    </div>
+
+    <!-- HATS -->
+  <div class="shop-page" id="hats-page">
+    <h3>HUT-SHOP</h3>
+
+    <div class="shop-item">
+        <h3>Kein Hut</h3>
+        <p>KOSTENLOS</p>
+        <button class="hat-button" data-hat="none">AUSWÄHLEN</button>
+    </div>
+
+    <div class="shop-item">
+        <h3>Cowboyhut 🤠</h3>
+        <p>1.000 COINS</p>
+        <button class="hat-button" data-hat="cowboy">KAUFEN</button>
+    </div>
+
+    <div class="shop-item">
+        <h3>Zylinder 🎩</h3>
+        <p>2.000 COINS</p>
+        <button class="hat-button" data-hat="top">KAUFEN</button>
+    </div>
+
+    <div class="shop-item">
+        <h3>Clown-Hut 🤡</h3>
+        <p>3.000 COINS</p>
+        <button class="hat-button" data-hat="clown">KAUFEN</button>
+    </div>
+</div>
+
+   <!-- TRAILS -->
+<div class="shop-page" id="trails-page">
+    <h3>MOTORRAD-SPUREN</h3>
+
+    <div class="shop-item">
+        <h3>Weißer Trail ⚪</h3>
+        <p>500 COINS</p>
+        <button class="trail-button" data-trail="white">KAUFEN</button>
+    </div>
+
+    <div class="shop-item">
+        <h3>Roter Trail 🔴</h3>
+        <p>2.000 COINS</p>
+        <button class="trail-button" data-trail="red">KAUFEN</button>
+    </div>
+
+    <div class="shop-item">
+        <h3>Blauer Trail 🔵</h3>
+        <p>3.000 COINS</p>
+        <button class="trail-button" data-trail="blue">KAUFEN</button>
+    </div>
+
+    <div class="shop-item">
+        <h3>Regenbogen-Trail 🌈</h3>
+        <p>10.000 COINS</p>
+        <button class="trail-button" data-trail="rainbow">KAUFEN</button>
+    </div>
+</div>
+
+<button id="back-button">ZURÜCK</button>
+
+</div> <!-- SHOP-SCREEN ENDE -->
+
+<!-- SPIEL-ANZEIGEN -->
+    <div id="hud">
+        <div id="highscore">HIGHSCORE: 0</div>
+        <h1>MOTO RUSH</h1>
+
+        <div id="stats-box">
+            <div id="score">SCORE: 0</div>
+            <div id="coin-display">🪙 COINS: 0</div>
+        </div>
+    </div>
+
+    <div id="game"></div>
+
+    <div id="controls">
+        A / ← LINKS &nbsp;&nbsp; D / → RECHTS
+    </div>
+
+</body>
+</html>
