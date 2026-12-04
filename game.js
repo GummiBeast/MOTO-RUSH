@@ -944,7 +944,7 @@ let score = 0;
 
 const isMobile = window.matchMedia("(max-width: 700px)").matches;
 
-let speed = isMobile ? 0.42 : 0.35;
+let speed = isMobile ? 0.55 : 0.32;
 
 let gameOver = false;
 let gameStarted = false;
