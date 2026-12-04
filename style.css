@@ -488,4 +488,14 @@ body {
         color: #172033;
         transform: scale(0.94);
     }
+/* 🔊 SOUND-BUTTON AUF HANDYS */
+@media (max-width: 700px) {
+    body > button {
+        left: 15px !important;
+        top: 15px !important;
+        bottom: auto !important;
+        font-size: 12px !important;
+        padding: 8px 12px !important;
+    }
+}
 }
