@@ -905,7 +905,41 @@ window.addEventListener("keydown", e => {
 window.addEventListener("keyup", e => {
     keys[e.key.toLowerCase()] = false;
 });
+// 📱 MOBILE STEUERUNG
 
+const leftButton = document.getElementById("left-button");
+const rightButton = document.getElementById("right-button");
+
+if (leftButton && rightButton) {
+
+    // Links gedrückt halten
+    leftButton.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        keys["arrowleft"] = true;
+    });
+
+    // Rechts gedrückt halten
+    rightButton.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        keys["arrowright"] = true;
+    });
+
+    // Loslassen
+    window.addEventListener("pointerup", () => {
+        keys["arrowleft"] = false;
+        keys["arrowright"] = false;
+    });
+
+    window.addEventListener("pointercancel", () => {
+        keys["arrowleft"] = false;
+        keys["arrowright"] = false;
+    });
+
+    window.addEventListener("blur", () => {
+        keys["arrowleft"] = false;
+        keys["arrowright"] = false;
+    });
+}
 let score = 0;
 let speed = 0.35;
 let gameOver = false;

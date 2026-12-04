@@ -335,3 +335,157 @@ body {
     border-color: #c91f1f;
     transform: scale(1.05);
 }
+
+/* 📱 MOTO RUSH – MOBILE OPTIMIERUNG */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#game {
+    width: 100%;
+    height: 100dvh;
+}
+
+#game canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* SMARTPHONE */
+
+@media (max-width: 700px) {
+
+    #main-menu h1 {
+        font-size: clamp(38px, 12vw, 65px);
+        letter-spacing: 4px;
+        margin-bottom: 18px;
+    }
+
+    #menu-coins,
+    #shop-coins {
+        font-size: 17px;
+        padding: 10px 16px;
+    }
+
+    #start-button {
+        width: 220px;
+        padding: 16px;
+        font-size: 25px;
+        margin-top: 35px;
+    }
+
+    #shop-button {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 25px;
+        padding: 14px 28px;
+        font-size: 19px;
+        white-space: nowrap;
+    }
+
+    #hud {
+        top: 10px;
+        padding: 0 10px;
+    }
+
+    #hud h1 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    #highscore {
+        font-size: 13px;
+    }
+
+    #stats-box {
+        top: 45px;
+        right: 10px;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 10px;
+    }
+
+    #score,
+    #coin-display {
+        font-size: 15px;
+    }
+
+    #controls {
+        bottom: 12px;
+        font-size: 13px;
+    }
+
+    #shop-screen {
+        padding: 12px 8px;
+        gap: 8px;
+    }
+
+    #shop-screen h2 {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .shop-tabs {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .shop-tab {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .shop-page .shop-item {
+        width: min(195px, 85vw);
+    }
+
+    #back-button {
+        margin-bottom: 15px;
+    }
+}
+
+/* 📱 MOBILE STEUERUNG */
+
+#mobile-controls {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    #mobile-controls {
+        position: fixed;
+        bottom: 25px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 25px;
+        z-index: 15;
+        pointer-events: none;
+    }
+
+    #mobile-controls button {
+        width: 75px;
+        height: 75px;
+        border: 3px solid #ffcc32;
+        border-radius: 18px;
+        background: rgba(232, 50, 50, 0.85);
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        touch-action: none;
+        pointer-events: auto;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    #mobile-controls button:active {
+        background: #ffcc32;
+        color: #172033;
+        transform: scale(0.94);
+    }
+}
