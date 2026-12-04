@@ -941,10 +941,13 @@ if (leftButton && rightButton) {
     });
 }
 let score = 0;
-let speed = 0.35;
+
+const isMobile = window.matchMedia("(max-width: 700px)").matches;
+
+let speed = isMobile ? 0.42 : 0.35;
+
 let gameOver = false;
 let gameStarted = false;
-
 
 
 // 🎵 MOTO RUSH – ARCADE RACING SOUNDTRACK
