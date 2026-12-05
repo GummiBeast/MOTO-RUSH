@@ -609,10 +609,10 @@ function updateHatAppearance() {
 
 let unlockedTrails = JSON.parse(
     localStorage.getItem("motoRushUnlockedTrails")
-) || ["white"];
+) || [];
 
 let selectedTrail =
-    localStorage.getItem("motoRushSelectedTrail") || "white";
+    localStorage.getItem("motoRushSelectedTrail") || "none";
 
 const trailPrices = {
     white: 500,
@@ -620,6 +620,14 @@ const trailPrices = {
     blue: 3000,
     rainbow: 10000
 };
+// 🔒 NICHT FREIGESCHALTETE TRAILS ABWÄHLEN
+if (
+    selectedTrail !== "none" &&
+    !unlockedTrails.includes(selectedTrail)
+) {
+    selectedTrail = "none";
+    localStorage.setItem("motoRushSelectedTrail", "none");
+}
 
 function saveTrailShop() {
     localStorage.setItem(
@@ -629,6 +637,9 @@ function saveTrailShop() {
 
     localStorage.setItem("motoRushSelectedTrail", selectedTrail);
 }
+
+// 🌈 HIER DEN KOMPLETTEN TRAIL-CODE EINFÜGEN
+
 bike.position.set(0, 0, 4);
 
 
@@ -942,9 +953,13 @@ if (leftButton && rightButton) {
 }
 let score = 0;
 
-const isMobile = window.matchMedia("(max-width: 700px)").matches;
+const isMobile =
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.innerWidth <= 700;
 
-let speed = isMobile ? 0.55 : 0.32;
+const baseSpeed = isMobile ? 0.55 : 0.32;
+
+let speed = baseSpeed;
 
 let gameOver = false;
 let gameStarted = false;
@@ -1494,7 +1509,7 @@ function endGame() {
 
 function restartGame() {
     score = 0;
-    speed = 0.35;
+    speed = baseSpeed;
     coinsThisRun = 0;
     gameOver = false;
     gameStarted = true;
@@ -1555,6 +1570,7 @@ function animate() {
             targetRotation,
             0.12
         );
+                updateTrail();
 
 lines.forEach(line => {
     line.position.z += speed;
@@ -1677,11 +1693,10 @@ if (earnedCoins > coinsThisRun) {
 
 if (points >= 200) {
     speed = Math.min(
-        0.75,
-        0.35 + (points - 200) * 0.0005
+        isMobile ? 0.9 : 0.75,
+        baseSpeed + (points - 200) * 0.0005
     );
 }
-
 document.getElementById("score").textContent =
     "SCORE: " + points;
 

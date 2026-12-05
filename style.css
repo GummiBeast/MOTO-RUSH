@@ -499,3 +499,15 @@ body {
     }
 }
 }
+/* 📱 MOBILE STEUERUNG IM QUERFORMAT */
+@media (orientation: landscape) and (max-height: 500px) {
+    #mobile-controls {
+        display: flex !important;
+        bottom: 12px;
+    }
+
+    #mobile-controls button {
+        width: 65px;
+        height: 65px;
+    }
+}
