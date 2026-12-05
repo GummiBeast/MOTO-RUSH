@@ -638,7 +638,88 @@ function saveTrailShop() {
     localStorage.setItem("motoRushSelectedTrail", selectedTrail);
 }
 
-// 🌈 HIER DEN KOMPLETTEN TRAIL-CODE EINFÜGEN
+
+// 🌈 TRAIL-EFFEKT
+
+const trailParticles = [];
+const trailGeometry = new THREE.SphereGeometry(0.11, 8, 8);
+let trailFrame = 0;
+
+function getTrailColor() {
+    if (selectedTrail === "white") return 0xffffff;
+    if (selectedTrail === "red") return 0xff2222;
+    if (selectedTrail === "blue") return 0x2299ff;
+
+    if (selectedTrail === "rainbow") {
+        return new THREE.Color().setHSL(
+            (Date.now() % 3000) / 3000,
+            1,
+            0.6
+        );
+    }
+
+    return null;
+}
+
+function createTrailParticle() {
+    const color = getTrailColor();
+    if (color === null) return;
+
+    const material = new THREE.MeshBasicMaterial({
+        color: color,
+        transparent: true,
+        opacity: 0.9
+    });
+
+    const particle = new THREE.Mesh(trailGeometry, material);
+
+    particle.position.set(
+        bike.position.x + (Math.random() - 0.5) * 0.3,
+        0.3,
+        bike.position.z + 1.45
+    );
+
+    particle.userData.life = 1;
+
+    scene.add(particle);
+    trailParticles.push(particle);
+}
+
+function updateTrail() {
+    if (
+        selectedTrail !== "none" &&
+        unlockedTrails.includes(selectedTrail)
+    ) {
+        trailFrame++;
+
+        if (trailFrame % 3 === 0) {
+            createTrailParticle();
+        }
+    }
+
+    for (let i = trailParticles.length - 1; i >= 0; i--) {
+        const particle = trailParticles[i];
+
+        particle.position.z += 0.12;
+        particle.userData.life -= 0.025;
+
+        particle.material.opacity = Math.max(
+            0,
+            particle.userData.life
+        );
+
+        particle.scale.setScalar(
+            Math.max(0.1, particle.userData.life)
+        );
+
+        if (particle.userData.life <= 0) {
+            scene.remove(particle);
+            particle.material.dispose();
+            trailParticles.splice(i, 1);
+        }
+    }
+}
+
 
 bike.position.set(0, 0, 4);
 
